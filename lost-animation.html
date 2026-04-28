@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost - Periodic Table Animation</title>
+<style>
+body{margin:0;background:#050816;color:#fff;font-family:Arial,sans-serif;overflow:hidden}#wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}h1{font-size:28px;letter-spacing:3px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(6,90px);gap:10px}.tile{width:90px;height:90px;border:1px solid #4cc9f0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.05);opacity:0;transform:scale(.3) translateY(40px);animation:pop .8s forwards}.num{font-size:12px;opacity:.7}.sym{font-size:28px;font-weight:700}.name{font-size:11px;opacity:.85}.footer{position:fixed;bottom:18px;font-size:14px;opacity:.8}
+@keyframes pop{to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px #4cc9f0}50%{box-shadow:0 0 24px #4cc9f0}}
+</style>
+</head>
+<body>
+<div id='wrap'>
+<h1>LOST</h1>
+<div class='grid' id='grid'></div>
+<div class='footer'>30–50 sec loop • lyric-inspired visual</div>
+</div>
+<script>
+const words=[['01','Lo','Lonely'],['02','St','Storm'],['03','Dr','Dream'],['04','Ni','Night'],['05','Ec','Echo'],['06','He','Heart'],['07','Mi','Mind'],['08','Pa','Pain'],['09','Ho','Hope'],['10','Li','Light'],['11','Fa','Fade'],['12','Re','Rise']];
+const g=document.getElementById('grid');
+words.forEach((w,i)=>{const d=document.createElement('div');d.className='tile';d.style.animationDelay=(i*0.5)+'s';d.innerHTML=`<div class=num>${w[0]}</div><div class=sym>${w[1]}</div><div class=name>${w[2]}</div>`;g.appendChild(d);});
+let idx=0;setInterval(()=>{document.querySelectorAll('.tile').forEach(t=>t.style.animation='none');const tiles=document.querySelectorAll('.tile');tiles[idx%tiles.length].style.animation='pulse 1s infinite';idx++;},1000);
+setTimeout(()=>location.reload(),45000);
+</script>
+</body>
+</html>
