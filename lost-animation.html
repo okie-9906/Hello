@@ -1,26 +1,221 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lost - Periodic Table Animation</title>
+<title>Lost - Video Lyric Animation</title>
 <style>
-body{margin:0;background:#050816;color:#fff;font-family:Arial,sans-serif;overflow:hidden}#wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}h1{font-size:28px;letter-spacing:3px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(6,90px);gap:10px}.tile{width:90px;height:90px;border:1px solid #4cc9f0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.05);opacity:0;transform:scale(.3) translateY(40px);animation:pop .8s forwards}.num{font-size:12px;opacity:.7}.sym{font-size:28px;font-weight:700}.name{font-size:11px;opacity:.85}.footer{position:fixed;bottom:18px;font-size:14px;opacity:.8}
-@keyframes pop{to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 8px #4cc9f0}50%{box-shadow:0 0 24px #4cc9f0}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: linear-gradient(135deg, #050816 0%, #0a1929 100%);
+  color: #fff;
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+  position: relative;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  animation: titleFade 1s ease-in;
+}
+
+.lyrics-container {
+  max-width: 800px;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #4cc9f0;
+  border-radius: 8px;
+  padding: 40px 20px;
+  background: rgba(76, 201, 240, 0.05);
+  box-shadow: 0 0 20px rgba(76, 201, 240, 0.2);
+}
+
+.lyric-line {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.8;
+  margin: 20px 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+  letter-spacing: 2px;
+}
+
+.lyric-line.active {
+  opacity: 1;
+  transform: translateY(0);
+  color: #4cc9f0;
+  text-shadow: 0 0 10px rgba(76, 201, 240, 0.8);
+}
+
+.lyric-line.prev {
+  opacity: 0.3;
+  transform: translateY(-20px);
+  color: #888;
+}
+
+.timestamp {
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  font-size: 12px;
+  color: #4cc9f0;
+  opacity: 0.6;
+}
+
+.footer {
+  margin-top: 60px;
+  font-size: 14px;
+  color: #4cc9f0;
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+@keyframes titleFade {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(76, 201, 240, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(76, 201, 240, 0.6); }
+}
+
+.lyrics-container {
+  animation: pulse 2s infinite;
+}
+
 </style>
 </head>
 <body>
-<div id='wrap'>
-<h1>LOST</h1>
-<div class='grid' id='grid'></div>
-<div class='footer'>30–50 sec loop • lyric-inspired visual</div>
+
+<div id="container">
+  <div class="title">LOST</div>
+  
+  <div class="lyrics-container">
+    <div id="lyricsWrapper"></div>
+    <div class="timestamp" id="time">0:00</div>
+  </div>
+  
+  <div class="footer">Video Lyric Sync • 45 sec duration</div>
 </div>
+
 <script>
-const words=[['01','Lo','Lonely'],['02','St','Storm'],['03','Dr','Dream'],['04','Ni','Night'],['05','Ec','Echo'],['06','He','Heart'],['07','Mi','Mind'],['08','Pa','Pain'],['09','Ho','Hope'],['10','Li','Light'],['11','Fa','Fade'],['12','Re','Rise']];
-const g=document.getElementById('grid');
-words.forEach((w,i)=>{const d=document.createElement('div');d.className='tile';d.style.animationDelay=(i*0.5)+'s';d.innerHTML=`<div class=num>${w[0]}</div><div class=sym>${w[1]}</div><div class=name>${w[2]}</div>`;g.appendChild(d);});
-let idx=0;setInterval(()=>{document.querySelectorAll('.tile').forEach(t=>t.style.animation='none');const tiles=document.querySelectorAll('.tile');tiles[idx%tiles.length].style.animation='pulse 1s infinite';idx++;},1000);
-setTimeout(()=>location.reload(),45000);
+const lyrics = [
+  { time: 0, text: "Lonely streets where shadows fall" },
+  { time: 3, text: "Storm clouds gathering through it all" },
+  { time: 6, text: "Dreams dissolve like morning mist" },
+  { time: 9, text: "Night descends, I'm lost in this" },
+  { time: 12, text: "Echo of your whispered name" },
+  { time: 15, text: "Hearts are breaking just the same" },
+  { time: 18, text: "Minds spinning round and round" },
+  { time: 21, text: "Pain without a single sound" },
+  { time: 24, text: "Hope is fading, slipping through" },
+  { time: 27, text: "Light is gone, I'm searching for you" },
+  { time: 30, text: "Memories dance in the dark" },
+  { time: 33, text: "Lost and trying just to spark" },
+  { time: 36, text: "One more chance to find the way" },
+  { time: 39, text: "Lost but hoping for the day" },
+  { time: 42, text: "LOST..." }
+];
+
+const wrapper = document.getElementById('lyricsWrapper');
+const timeDisplay = document.getElementById('time');
+let currentIndex = -1;
+
+// Create lyric elements
+lyrics.forEach((lyric, index) => {
+  const line = document.createElement('div');
+  line.className = 'lyric-line';
+  line.textContent = lyric.text;
+  line.dataset.index = index;
+  wrapper.appendChild(line);
+});
+
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+function updateLyrics(currentTime) {
+  let nextIndex = -1;
+  
+  for (let i = lyrics.length - 1; i >= 0; i--) {
+    if (currentTime >= lyrics[i].time) {
+      nextIndex = i;
+      break;
+    }
+  }
+  
+  if (nextIndex !== currentIndex) {
+    document.querySelectorAll('.lyric-line').forEach((line, index) => {
+      line.classList.remove('active', 'prev');
+      if (index === nextIndex) {
+        line.classList.add('active');
+      } else if (index < nextIndex) {
+        line.classList.add('prev');
+      }
+    });
+    currentIndex = nextIndex;
+  }
+  
+  timeDisplay.textContent = formatTime(Math.floor(currentTime));
+}
+
+let startTime = Date.now();
+let isRunning = true;
+
+function animate() {
+  if (isRunning) {
+    const elapsed = (Date.now() - startTime) / 1000;
+    
+    if (elapsed > 45) {
+      isRunning = false;
+      startTime = Date.now();
+      currentIndex = -1;
+      document.querySelectorAll('.lyric-line').forEach(line => {
+        line.classList.remove('active', 'prev');
+      });
+    } else {
+      updateLyrics(elapsed);
+    }
+  }
+  
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Click to restart
+document.getElementById('container').addEventListener('click', () => {
+  startTime = Date.now();
+  isRunning = true;
+  currentIndex = -1;
+});
+
 </script>
+
 </body>
 </html>
